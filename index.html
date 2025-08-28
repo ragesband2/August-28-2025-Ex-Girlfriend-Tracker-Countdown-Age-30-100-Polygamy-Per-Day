@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ex-Girlfriend Tracker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+        
+        tr:hover {
+            background-color: #f1f1f1;
+            cursor: pointer;
+        }
+        
+        .summary {
+            background-color: #e8f5e8;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+        
+        .age-info {
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+        }
+        
+        .green-flag {
+            color: #28a745;
+            font-weight: bold;
+        }
+        
+        .red-flag {
+            color: #dc3545;
+            font-weight: bold;
+        }
+        
+        .countdown {
+            background-color: #e3f2fd;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+            text-align: center;
+        }
+        
+        .countdown h3 {
+            margin-top: 0;
+            color: #1976d2;
+        }
+        
+        .timer {
+            display: flex;
+            justify-content: space-around;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+        
+        .timer div {
+            background-color: white;
+            padding: 10px;
+            border-radius: 5px;
+            min-width: 80px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Ex-Girlfriend Tracker</h1>
+        
+        <table id="exTable">
+            <thead>
+                <tr>
+                    <th>Grade Level</th>
+                    <th>Number of Ex-Girlfriends</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Pre-School -->
+                <tr><td>Prep/Nursery/Kinder</td><td>15</td></tr>
+                
+                <!-- Grade School -->
+                <tr><td>Grade 1</td><td>15</td></tr>
+                <tr><td>Grade 2</td><td>15</td></tr>
+                <tr><td>Grade 3</td><td>15</td></tr>
+                <tr><td>Grade 4</td><td>15</td></tr>
+                <tr><td>Grade 5</td><td>15</td></tr>
+                <tr><td>Grade 6</td><td>15</td></tr>
+                <tr><td>Grade 7</td><td>15</td></tr>
+                <tr><td>Grade 8</td><td>15</td></tr>
+                <tr><td>Grade 9</td><td>15</td></tr>
+                <tr><td>Grade 10</td><td>15</td></tr>
+                
+                <!-- Senior High -->
+                <tr><td>Senior High Grade 11</td><td>15</td></tr>
+                <tr><td>Senior High Grade 12</td><td>15</td></tr>
+                
+                <!-- College -->
+                <tr><td>1st Ex College 1st Year</td><td>15</td></tr>
+                <tr><td>1st Ex College 2nd Year</td><td>15</td></tr>
+                <tr><td>2nd Ex College 1st Year</td><td>15</td></tr>
+                <tr><td>2nd Ex College 2nd Year</td><td>15</td></tr>
+                <tr><td>2nd Ex College 3rd Year</td><td>15</td></tr>
+                <tr><td>2nd Ex College 4th Year</td><td>15</td></tr>
+                <tr><td>2nd Ex College 5th Year</td><td>15</td></tr>
+            </tbody>
+        </table>
+        
+        <div class="summary">
+            <h2>Total Summary</h2>
+            <p>Total Ex-Girlfriends: <span class="red-flag">300</span></p>
+            
+            <div class="age-info">
+                <p>Birth Date: November 18, 1999</p>
+                <p>Current Age: <span id="currentAge">25</span></p>
+                <p>Target Age: 30 (November 18, 2029)</p>
+            </div>
+            
+            <div class="countdown">
+                <h3>Countdown to Age 30</h3>
+                <div class="timer">
+                    <div>
+                        <div id="days">00</div>
+                        <small>Days</small>
+                    </div>
+                    <div>
+                        <div id="hours">00</div>
+                        <small>Hours</small>
+                    </div>
+                    <div>
+                        <div id="minutes">00</div>
+                        <small>Minutes</small>
+                    </div>
+                    <div>
+                        <div id="seconds">00</div>
+                        <small>Seconds</small>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 20px;">
+                <p><strong>Red Flags:</strong> 15 toxic relationships</p>
+                <p><strong>Green Flags:</strong> 285 non-toxic relationships (300 - 15)</p>
+                <p><strong>Polygamy/Moved On:</strong> 100 green flags</p>
+                <p><strong>Remaining Green Flags:</strong> <span class="green-flag">185</span> (285 - 100)</p>
+                <p><strong>Exes Needing Closure:</strong> <span class="red-flag">115</span> (15 red flags + 100 moved-on green flags)</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const rows = document.querySelectorAll('#exTable tbody tr');
+            const synth = window.speechSynthesis;
+            
+            // Set birth date (November 18, 1999)
+            const birthDate = new Date(1999, 10, 18); // Months are 0-indexed
+            
+            // Calculate current age
+            function updateAge() {
+                const now = new Date();
+                const age = Math.floor((now - birthDate) / (365.25 * 24 * 60 * 60 * 1000));
+                document.getElementById('currentAge').textContent = age;
+            }
+            
+            // Countdown to age 30 (November 18, 2029)
+            const targetDate = new Date(2029, 10, 18); // November 18, 2029
+            
+            function updateCountdown() {
+                const now = new Date();
+                const diff = targetDate - now;
+                
+                if (diff > 0) {
+                    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+                    
+                    document.getElementById('days').textContent = String(days).padStart(2, '0');
+                    document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+                    document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+                    document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+                } else {
+                    document.querySelector('.timer').innerHTML = '<div style="color: #4CAF50; font-size: 1.5em;">🎉 You\'re 30!</div>';
+                }
+            }
+            
+            // Voice functionality
+            rows.forEach(row => {
+                row.addEventListener('click', () => {
+                    const text = row.textContent.trim();
+                    speak(text);
+                });
+            });
+            
+            function speak(text) {
+                if (synth.speaking) {
+                    synth.cancel();
+                }
+                
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.rate = 0.8;
+                utterance.pitch = 1;
+                synth.speak(utterance);
+            }
+            
+            // Initialize updates
+            updateAge();
+            updateCountdown();
+            
+            // Update countdown every second
+            setInterval(updateCountdown, 1000);
+        });
+    </script>
+</body>
+</html>
